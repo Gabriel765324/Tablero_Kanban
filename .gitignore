@@ -1,0 +1,8 @@
+/.env
+/.env.*
+!/.env.example
+/entrega/exportaciones/*
+!/entrega/exportaciones/README.md
+*.log
+.DS_Store
+Thumbs.db

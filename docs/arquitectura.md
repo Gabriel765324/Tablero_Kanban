@@ -17,6 +17,8 @@ Las páginas pueden mostrar formularios mediante GET y procesar cambios mediante
 
 ## Diagrama entidad-relación propuesto
 
+Melissa es responsable de la base de datos, incluido el esquema y su inicialización en MySQL.
+
 ```mermaid
 erDiagram
     usuarios ||--o{ proyectos : posee

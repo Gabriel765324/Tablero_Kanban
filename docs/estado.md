@@ -1,15 +1,19 @@
 # Estado del proyecto
 
-Actualizado el 10 de diciembre de 2026.
+Actualizado el 14 de diciembre de 2026.
+
+La revisión usa el árbol local y la última copia local de `origin/main` (`8dc9a9f`). La rama local también tiene un commit separado con la conexión PDO compartida.
 
 | Área | Responsable | Estado y alcance |
 | --- | --- | --- |
-| Inicio de sesión | Camila | Pendiente. Iniciar sesión y crear cuenta. |
-| Vista de proyectos | Mathias | Pendiente. Crear, listar, copiar y borrar proyectos. Abrir el editor, acceder al perfil y cerrar sesión. |
-| Edición de perfil | Camila | Pendiente. Cambiar nombre y contraseña, borrar la cuenta y volver a proyectos. |
-| Edición de proyecto | Gabriel | Pendiente. Cambiar nombre, estado y fechas. Añadir, renombrar, mover y borrar tareas. Volver a proyectos. |
-| Base de datos | Melissa | Pendiente definir e implementar el esquema y preparar la inicialización en MySQL. |
+| Inicio de sesión | Camila | `public/index.php` incluye inicio, registro y recuperación. Existe también `public/LogOut.php`. Pendiente integrar PDO y la sesión y resolver la recuperación de contraseña. |
+| Vista de proyectos | Mathias | Implementados el listado, las acciones y el cierre de sesión. Pendiente probar con Docker y los módulos de Camila, Gabriel y Melissa. |
+| Edición de perfil | Camila | Las acciones están en `public/Perfil.php`. Pendiente integrar PDO y abrir la sesión antes de comprobar el usuario. Falta validar CSRF en los formularios y escapar el nombre al mostrarlo. |
+| Edición de proyecto | Gabriel | `origin/main` contiene el tablero y los formularios para añadir, editar, mover y borrar tareas. Pendiente enlazar el proyecto real, integrar sesión, rutas y persistencia, y añadir la edición del título, estado y fechas. |
+| Base de datos | Melissa (asignación inicial) | Gabriel aportó el esquema en `database/init/tablero_kanban.sql`. Pendiente probar su inicialización en MySQL 8.4. |
+| Conexión PHP a MySQL | Mathias | Función PDO compartida disponible. Pendiente integrarla en inicio, perfil y editor, y probarla contra MySQL. |
+| Estilos y recursos | Equipo | Inicio, perfil y editor ya referencian CSS. El editor incluye un logo. Falta confirmar la fuente y aplicar estilos a Mis proyectos. Consulta la [paleta actual](paleta.md). |
 | Infraestructura Docker | Por asignar | Archivos base vacíos. Pendiente configurar Compose y las imágenes. |
 | Integración y defensa | Por asignar | Pendiente integrar módulos, medir rendimiento, exportar, desplegar en otro equipo y publicar en Docker Hub. |
 
-Primero se deben acordar los contratos que afectan a varios módulos. El CSS se añadirá si queda tiempo después de verificar el flujo completo. La [paleta y la tipografía](paleta.md) siguen en discusión.
+Para probar el recorrido **Inicio → Mis proyectos → Mi perfil**, primero hay que integrar PDO y la sesión en los archivos de Camila y apuntar el enlace de proyectos a `/Perfil.php`, respetando las mayúsculas en Docker. La integración del editor queda pendiente.

@@ -1,0 +1,78 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: #F0F2FA;
+}
+body{
+    background-color: #151822;
+}
+.Recuadro_negro_superior{
+    position: sticky;
+    top: 0%;
+    margin-top: 0px;
+    margin-left: 0px;
+    width: 100%;
+    background-color: #001A6F;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+}
+.Izquierda{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+.Derecha{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+.Logo{
+    width: 22px;
+    height: 22px;
+}
+.Enlace_de_regreso{
+    display: inline-block;
+    margin-top: 1.6%;
+    margin-left: 2%;
+}
+.Enlace_de_regreso:hover{
+    display: inline-block;
+    margin-top: 1.6%;
+    margin-left: 2%;
+    color: #FDA4AF;
+}
+.Tabla{
+    width: 100%;
+    margin-top: 1.6%;
+}
+.Columna_i_1{
+    background-color: #343A4C;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    margin-left: 4.3333%;
+}
+.Columna_i_2{
+    background-color: #504024;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    margin-left: 8.6666%;
+}
+.Columna_i_3{
+    background-color: #233E36;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    margin-left: 8.6666%;
+}

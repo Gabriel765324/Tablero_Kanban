@@ -35,7 +35,7 @@ CREATE TABLE `proyectos` (
   `Fecha_inicio` date NOT NULL,
   `Fecha_fin` date NOT NULL,
   `Tareas` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`Tareas`))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -47,7 +47,7 @@ CREATE TABLE `usuarios` (
   `ID` int(22) NOT NULL,
   `Nombre` varchar(255) NOT NULL,
   `Clave_hash` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8mb4_general_ci;
 
 --
 -- Índices para tablas volcadas

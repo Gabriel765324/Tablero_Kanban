@@ -2,10 +2,10 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    color: #F0F2FA;
 }
 body{
     background-color: #151822;
+    color: #F0F2FA;
 }
 .Recuadro_negro_superior{
     position: sticky;
@@ -102,4 +102,79 @@ body{
 }
 .Separar_arriba{
     margin-top: 1.6%;
+}
+.Tarjeta_1{
+    background-color: #242939;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    margin-left: 2.6666%;
+    display: inline-block;
+}
+.Tarjeta_2_3{
+    background-color: #242939;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    margin-left: 5.3333%;
+    display: inline-block;
+}
+.Tarjeta_1_vac_a{
+    background-color: #00000000;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    margin-left: 2.6666%;
+    display: inline-block;
+}
+.Tarjeta_2_3_vac_a{
+    background-color: #00000000;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    margin-left: 5.3333%;
+    display: inline-block;
+}
+.Nuevo_1{
+    background-color: #C4B5FD;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    margin-left: 2.6666%;
+    display: inline-block;
+}
+.Nuevo_2_3{
+    background-color: #C4B5FD;
+    width: 28%;
+    text-align: center;
+    border-radius: 8px;
+    font-size: xx-large;
+    font-weight: bolder;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    margin-left: 5.3333%;
+    display: inline-block;
+}
+dialog::backdrop{
+    background: rgba(0, 0, 0, 0.5);
+}
+dialog {
+    border: none;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }

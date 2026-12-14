@@ -45,9 +45,11 @@ body{
     margin-left: 2%;
     color: #FDA4AF;
 }
-.Tabla{
+.Tabla_de_tareas{
     width: 100%;
     margin-top: 1.6%;
+    table-layout: fixed;
+    border-collapse: collapse;
 }
 .Columna_i_1{
     background-color: #343A4C;
@@ -56,7 +58,8 @@ body{
     border-radius: 8px;
     font-size: xx-large;
     font-weight: bolder;
-    margin-left: 4.3333%;
+    margin-left: 2.6666%;
+    display: inline-block;
 }
 .Columna_i_2{
     background-color: #504024;
@@ -65,7 +68,10 @@ body{
     border-radius: 8px;
     font-size: xx-large;
     font-weight: bolder;
-    margin-left: 8.6666%;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    margin-left: 5.3333%;
+    display: inline-block;
 }
 .Columna_i_3{
     background-color: #233E36;
@@ -74,5 +80,26 @@ body{
     border-radius: 8px;
     font-size: xx-large;
     font-weight: bolder;
-    margin-left: 8.6666%;
+    overflow-wrap: break-word;
+    vertical-align: top;
+    margin-left: 5.3333%;
+    display: inline-block;
+}
+.Fila{
+    display: flex;
+    margin-top: 1.6%;
+}
+.T_tulo_de_proyecto{
+    text-align: center;
+    margin-top: 1.6%;
+    font-size: xx-large;
+    font-weight: bolder;
+}
+.Lista_de_tareas{
+    margin-left: 2%;
+    margin-top: 1.6%;
+    font-size: large;
+}
+.Separar_arriba{
+    margin-top: 1.6%;
 }

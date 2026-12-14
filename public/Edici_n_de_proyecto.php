@@ -24,7 +24,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar proyecto</title>
+    <title>Editar proyecto.</title>
     <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
@@ -68,31 +68,29 @@
                     $Texto = "";
                     if($i < count($Tareas["Por_hacer"])){
                         echo "Tarjeta_1";
-                        $Texto = $Tareas["Por_hacer"][$i]["T_tulo"]."<br>".$Tareas["Por_hacer"][$i]["Notas"];
+                        $Texto = htmlspecialchars($Tareas["Por_hacer"][$i]["T_tulo"] ?? "", ENT_QUOTES, "UTF-8")."<br>".htmlspecialchars($Tareas["Por_hacer"][$i]["Notas"] ?? "", ENT_QUOTES, "UTF-8");
                     } else {
                         echo "Tarjeta_1_vac_a";
                     }
                     ?>"><?php if($i < count($Tareas["Por_hacer"])){ ?><form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Por_hacer"; ?>">
+                            <input type="hidden" name="Tipo" value="Por_hacer">
                             <input type="hidden" name="Acci_n" value="Derecha">
                             <input type="submit" value="➡️">
                         </form>
-                        <form action="../src/Actualizar_tareas.php" method="post">
+                        <form action="../src/Editar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Por_hacer"; ?>">
-                            <input type="hidden" name="Acci_n" value="Editar">
+                            <input type="hidden" name="Tipo" value="Por_hacer">
                             <input type="submit" value="✏️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Por_hacer"; ?>">
+                            <input type="hidden" name="Tipo" value="Por_hacer">
                             <input type="hidden" name="Acci_n" value="Borrar">
                             <input type="submit" value="🗑️">
                         </form>
                         <br> <?php }
                         echo $Texto;
-
                         ?></div>
                 <?php
                     } else {
@@ -106,31 +104,30 @@
                     $Texto = "";
                     if($i < count($Tareas["Haciendo"])){
                         echo "Tarjeta_2_3";
-                        $Texto = $Tareas["Haciendo"][$i]["T_tulo"]."<br>".$Tareas["Haciendo"][$i]["Notas"];
+                        $Texto = htmlspecialchars($Tareas["Haciendo"][$i]["T_tulo"] ?? "", ENT_QUOTES, "UTF-8")."<br>".htmlspecialchars($Tareas["Haciendo"][$i]["Notas"] ?? "", ENT_QUOTES, "UTF-8");
                     } else {
                         echo "Tarjeta_2_3_vac_a";
                     }
                     ?>"><?php if($i < count($Tareas["Haciendo"])){ ?><form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="hidden" name="Acci_n" value="Izquierda">
                             <input type="submit" value="⬅️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="hidden" name="Acci_n" value="Derecha">
                             <input type="submit" value="➡️">
                         </form>
-                        <form action="../src/Actualizar_tareas.php" method="post">
+                        <form action="../src/Editar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
-                            <input type="hidden" name="Acci_n" value="Editar">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="submit" value="✏️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="hidden" name="Acci_n" value="Borrar">
                             <input type="submit" value="🗑️">
                         </form>
@@ -147,25 +144,24 @@
                     $Texto = "";
                     if($i < count($Tareas["Hecho"])){
                         echo "Tarjeta_2_3";
-                        $Texto = $Tareas["Hecho"][$i]["T_tulo"]."<br>".$Tareas["Hecho"][$i]["Notas"];
+                        $Texto = htmlspecialchars($Tareas["Hecho"][$i]["T_tulo"] ?? "", ENT_QUOTES, "UTF-8")."<br>".htmlspecialchars($Tareas["Hecho"][$i]["Notas"] ?? "", ENT_QUOTES, "UTF-8");
                     } else {
                         echo "Tarjeta_2_3_vac_a";
                     }
                     ?>"><?php if($i < count($Tareas["Hecho"])){ ?><form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Hecho"; ?>">
+                            <input type="hidden" name="Tipo" value="Hecho">
                             <input type="hidden" name="Acci_n" value="Izquierda">
                             <input type="submit" value="⬅️">
                         </form>
-                        <form action="../src/Actualizar_tareas.php" method="post">
+                        <form action="../src/Editar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Hecho"; ?>">
-                            <input type="hidden" name="Acci_n" value="Editar">
+                            <input type="hidden" name="Tipo" value="Hecho">
                             <input type="submit" value="✏️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Hecho"; ?>">
+                            <input type="hidden" name="Tipo" value="Hecho">
                             <input type="hidden" name="Acci_n" value="Borrar">
                             <input type="submit" value="🗑️">
                         </form>
@@ -186,7 +182,7 @@
             <h3>Completa los datos para la nueva tarea</h3>
             <label for="T_tulo">Título</label><br>
             <input type="text" name="T_tulo"><br><br>
-            <label for="T_tulo">Notas</label><br>
+            <label for="Notas">Notas</label><br>
             <input type="text" name="Notas"><br><br>
             <input type="hidden" name="Columna" value="Por_hacer">
             <button type="button" id="Cerrar_di_logo_Por_hacer">Cancelar</button>
@@ -198,7 +194,7 @@
             <h3>Completa los datos para la nueva tarea</h3>
             <label for="T_tulo">Título</label><br>
             <input type="text" name="T_tulo"><br><br>
-            <label for="T_tulo">Notas</label><br>
+            <label for="Notas">Notas</label><br>
             <input type="text" name="Notas"><br><br>
             <input type="hidden" name="Columna" value="Haciendo">
             <button type="button" id="Cerrar_di_logo_Haciendo">Cancelar</button>
@@ -210,7 +206,7 @@
             <h3>Completa los datos para la nueva tarea</h3>
             <label for="T_tulo">Título</label><br>
             <input type="text" name="T_tulo"><br><br>
-            <label for="T_tulo">Notas</label><br>
+            <label for="Notas">Notas</label><br>
             <input type="text" name="Notas"><br><br>
             <input type="hidden" name="Columna" value="Hecho">
             <button type="button" id="Cerrar_di_logo_Hecho">Cancelar</button>
@@ -219,30 +215,30 @@
     </dialog>
     <script>
         const Di_logo_Por_Hacer = document.getElementById("Di_logo_Por_hacer");
-        const Di_logo_Haciendo = document.getElementById("Di_logo_Hecho");
-        const Di_logo_Hecho = document.getElementById("Di_logo_Haciendo");
+        const Di_logo_Haciendo = document.getElementById("Di_logo_Haciendo");
+        const Di_logo_Hecho = document.getElementById("Di_logo_Hecho");
         const Abrir_formulario_Por_hacer = document.getElementById("Abrir_formulario_Por_hacer");
         const Abrir_formulario_Haciendo = document.getElementById("Abrir_formulario_Haciendo");
-        const Abrir_formulario_Hecho = document.getElementById("Abrir_formulario_Por_hacer");
+        const Abrir_formulario_Hecho = document.getElementById("Abrir_formulario_Hecho");
         const Cerrar_di_logo_Por_hacer = document.getElementById("Cerrar_di_logo_Por_hacer");
         const Cerrar_di_logo_Haciendo = document.getElementById("Cerrar_di_logo_Haciendo");
-        const Cerrar_di_logo_Hecho = document.getElementById("Cerrar_di_logo_Por_hacer");
-        Abrir_formulario_Por_hacer.addEventListener('click', () => {
+        const Cerrar_di_logo_Hecho = document.getElementById("Cerrar_di_logo_Hecho");
+        Abrir_formulario_Por_hacer.addEventListener("click", () => {
             Di_logo_Por_Hacer.showModal();
         });
-        Cerrar_di_logo_Por_hacer.addEventListener('click', () => {
+        Cerrar_di_logo_Por_hacer.addEventListener("click", () => {
             Di_logo_Por_Hacer.close();
         });
-        Abrir_formulario_Haciendo.addEventListener('click', () => {
+        Abrir_formulario_Haciendo.addEventListener("click", () => {
             Di_logo_Haciendo.showModal();
         });
-        Cerrar_di_logo_Haciendo.addEventListener('click', () => {
+        Cerrar_di_logo_Haciendo.addEventListener("click", () => {
             Di_logo_Haciendo.close();
         });
-        Abrir_formulario_Hecho.addEventListener('click', () => {
+        Abrir_formulario_Hecho.addEventListener("click", () => {
             Di_logo_Hecho.showModal();
         });
-        Cerrar_di_logo_Hecho.addEventListener('click', () => {
+        Cerrar_di_logo_Hecho.addEventListener("click", () => {
             Di_logo_Hecho.close();
         });
     </script>

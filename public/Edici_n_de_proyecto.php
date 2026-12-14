@@ -68,31 +68,30 @@
                     $Texto = "";
                     if($i < count($Tareas["Por_hacer"])){
                         echo "Tarjeta_1";
-                        $Texto = $Tareas["Por_hacer"][$i]["T_tulo"]."<br>".$Tareas["Por_hacer"][$i]["Notas"];
+                        $Texto = htmlspecialchars($Tareas["Por_hacer"][$i]["T_tulo"] ?? "", ENT_QUOTES, "UTF-8")."<br>".htmlspecialchars($Tareas["Por_hacer"][$i]["Notas"] ?? "", ENT_QUOTES, "UTF-8");
                     } else {
                         echo "Tarjeta_1_vac_a";
                     }
                     ?>"><?php if($i < count($Tareas["Por_hacer"])){ ?><form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Por_hacer"; ?>">
+                            <input type="hidden" name="Tipo" value="Por_hacer">
                             <input type="hidden" name="Acci_n" value="Derecha">
                             <input type="submit" value="➡️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Por_hacer"; ?>">
+                            <input type="hidden" name="Tipo" value="Por_hacer">
                             <input type="hidden" name="Acci_n" value="Editar">
                             <input type="submit" value="✏️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Por_hacer"; ?>">
+                            <input type="hidden" name="Tipo" value="Por_hacer">
                             <input type="hidden" name="Acci_n" value="Borrar">
                             <input type="submit" value="🗑️">
                         </form>
                         <br> <?php }
                         echo $Texto;
-
                         ?></div>
                 <?php
                     } else {
@@ -106,31 +105,31 @@
                     $Texto = "";
                     if($i < count($Tareas["Haciendo"])){
                         echo "Tarjeta_2_3";
-                        $Texto = $Tareas["Haciendo"][$i]["T_tulo"]."<br>".$Tareas["Haciendo"][$i]["Notas"];
+                        $Texto = htmlspecialchars($Tareas["Haciendo"][$i]["T_tulo"] ?? "", ENT_QUOTES, "UTF-8")."<br>".htmlspecialchars($Tareas["Haciendo"][$i]["Notas"] ?? "", ENT_QUOTES, "UTF-8");
                     } else {
                         echo "Tarjeta_2_3_vac_a";
                     }
                     ?>"><?php if($i < count($Tareas["Haciendo"])){ ?><form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="hidden" name="Acci_n" value="Izquierda">
                             <input type="submit" value="⬅️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="hidden" name="Acci_n" value="Derecha">
                             <input type="submit" value="➡️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="hidden" name="Acci_n" value="Editar">
                             <input type="submit" value="✏️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Haciendo"; ?>">
+                            <input type="hidden" name="Tipo" value="Haciendo">
                             <input type="hidden" name="Acci_n" value="Borrar">
                             <input type="submit" value="🗑️">
                         </form>
@@ -147,25 +146,25 @@
                     $Texto = "";
                     if($i < count($Tareas["Hecho"])){
                         echo "Tarjeta_2_3";
-                        $Texto = $Tareas["Hecho"][$i]["T_tulo"]."<br>".$Tareas["Hecho"][$i]["Notas"];
+                        $Texto = htmlspecialchars($Tareas["Hecho"][$i]["T_tulo"] ?? "", ENT_QUOTES, "UTF-8")."<br>".htmlspecialchars($Tareas["Hecho"][$i]["Notas"] ?? "", ENT_QUOTES, "UTF-8");
                     } else {
                         echo "Tarjeta_2_3_vac_a";
                     }
                     ?>"><?php if($i < count($Tareas["Hecho"])){ ?><form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Hecho"; ?>">
+                            <input type="hidden" name="Tipo" value="Hecho">
                             <input type="hidden" name="Acci_n" value="Izquierda">
                             <input type="submit" value="⬅️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Hecho"; ?>">
+                            <input type="hidden" name="Tipo" value="Hecho">
                             <input type="hidden" name="Acci_n" value="Editar">
                             <input type="submit" value="✏️">
                         </form>
                         <form action="../src/Actualizar_tareas.php" method="post">
                             <input type="hidden" name="_ndice" value="<?php echo $i; ?>">
-                            <input type="hidden" name="Tipo" value="<?php echo "Hecho"; ?>">
+                            <input type="hidden" name="Tipo" value="Hecho">
                             <input type="hidden" name="Acci_n" value="Borrar">
                             <input type="submit" value="🗑️">
                         </form>

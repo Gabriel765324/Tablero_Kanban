@@ -85,74 +85,85 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tablero Kanban - Inicio</title>
     <!-- Conectamos tu hoja de estilos -->
     <link rel="stylesheet" href="/assets/css/estilos.css">
 </head>
-<body>
+<body class="pagina-inicio">
     <!-- barra superior -->
     <header class="Recuadro_negro_superior">
         <div class="Izquierda">
-            <strong>Tablero Kanban</strong>
+            <span class="marca"><span class="marca-icono" aria-hidden="true"><i></i><i></i><i></i></span>Tablero Kanban</span>
         </div>
     </header>
     <!-- contenedor 3 tarjetas -->
-    <div class="contenedor_formularios">
-        <!-- mensajes de aviso -->
-        <?php if ($mensaje_ok !== ""): ?>
-            <div class="mensaje_aviso mensaje_exito"><?= $mensaje_ok ?></div>
-        <?php endif; ?>
-        <?php if ($mensaje_error !== ""): ?>
-            <div class="mensaje_aviso mensaje_error"><?= $mensaje_error ?></div>
-        <?php endif; ?>
-        <!-- inicio sesión -->
-        <div class="tarjeta_formulario">
-            <h2 class="titulo_formulario">Iniciar Sesión</h2>
-            <form method="POST">
-                <?= campoFormulario() ?>
-                <input type="hidden" name="accion" value="login">
-
-                <label class="etiqueta_campo">Nombre de usuario:</label>
-                <input class="campo_texto" type="text" name="nombre" required>
-
-                <label class="etiqueta_campo">Contraseña:</label>
-                <input class="campo_texto" type="password" name="password" required>
-
-                <button type="submit" class="boton_guardar">Entrar</button>
-            </form>
+    <main class="pagina pagina-acceso">
+        <div class="encabezado-pagina encabezado-centrado">
+            <p class="sobretitulo">Tu espacio de trabajo</p>
+            <h1>Organiza tus proyectos</h1>
+            <p>Planifica, gestiona y sigue el progreso de tus tareas en un solo lugar.</p>
         </div>
-        <!-- crear cuenta -->
-        <div class="tarjeta_formulario">
-            <h2 class="titulo_formulario">Crear Cuenta</h2>
-            <form method="POST">
-                <?= campoFormulario() ?>
-                <input type="hidden" name="accion" value="registro">
+        <div class="contenedor_formularios acceso-formularios">
+            <!-- mensajes de aviso -->
+            <?php if ($mensaje_ok !== ""): ?>
+                <div class="mensaje_aviso mensaje_exito"><?= $mensaje_ok ?></div>
+            <?php endif; ?>
+            <?php if ($mensaje_error !== ""): ?>
+                <div class="mensaje_aviso mensaje_error"><?= $mensaje_error ?></div>
+            <?php endif; ?>
+            <!-- inicio sesión -->
+            <section class="tarjeta_formulario tarjeta-acceso-principal">
+                <h2 class="titulo_formulario">Iniciar sesión</h2>
+                <p class="texto-secundario">Accede a tu espacio de trabajo.</p>
+                <form method="POST">
+                    <?= campoFormulario() ?>
+                    <input type="hidden" name="accion" value="login">
 
-                <label class="etiqueta_campo">Nombre de usuario:</label>
-                <input class="campo_texto" type="text" name="nombre" required>
+                    <label class="etiqueta_campo" for="login-nombre">Nombre de usuario:</label>
+                    <input id="login-nombre" autocomplete="username" class="campo_texto" type="text" name="nombre" required>
 
-                <label class="etiqueta_campo">Contraseña:</label>
-                <input class="campo_texto" type="password" name="password" required>
+                    <label class="etiqueta_campo" for="login-password">Contraseña:</label>
+                    <input id="login-password" autocomplete="current-password" class="campo_texto" type="password" name="password" required>
 
-                <button type="submit" class="boton_guardar">Registrarse</button>
-            </form>
+                    <button type="submit" class="boton_guardar">Entrar</button>
+                </form>
+            </section>
+            <!-- crear cuenta -->
+            <section class="tarjeta_formulario">
+                <h2 class="titulo_formulario">Crear cuenta</h2>
+                <p class="texto-secundario">Empieza a organizar tus proyectos.</p>
+                <form method="POST">
+                    <?= campoFormulario() ?>
+                    <input type="hidden" name="accion" value="registro">
+
+                    <label class="etiqueta_campo" for="registro-nombre">Nombre de usuario:</label>
+                    <input id="registro-nombre" autocomplete="username" class="campo_texto" type="text" name="nombre" required>
+
+                    <label class="etiqueta_campo" for="registro-password">Contraseña:</label>
+                    <input id="registro-password" autocomplete="new-password" class="campo_texto" type="password" name="password" required>
+
+                    <button type="submit" class="boton_guardar">Registrarse</button>
+                </form>
+            </section>
+            <!-- recuperar contraseña -->
+            <section class="tarjeta_formulario">
+                <h2 class="titulo_formulario">Recuperar contraseña</h2>
+                <p class="texto-secundario">Restablece tu acceso a la cuenta.</p>
+                <form method="POST">
+                    <?= campoFormulario() ?>
+                    <input type="hidden" name="accion" value="recuperar">
+
+                    <label class="etiqueta_campo" for="recuperar-nombre">Tu nombre de usuario:</label>
+                    <input id="recuperar-nombre" autocomplete="username" class="campo_texto" type="text" name="nombre_rec" required>
+
+                    <label class="etiqueta_campo" for="recuperar-password">Nueva contraseña:</label>
+                    <input id="recuperar-password" autocomplete="new-password" class="campo_texto" type="password" name="nueva_password" required>
+
+                    <button type="submit" class="boton_guardar">Restablecer</button>
+                </form>
+            </section>
         </div>
-        <!-- recuperar contraseña -->
-        <div class="tarjeta_formulario">
-            <h2 class="titulo_formulario">Recuperar Contraseña</h2>
-            <form method="POST">
-                <?= campoFormulario() ?>
-                <input type="hidden" name="accion" value="recuperar">
-
-                <label class="etiqueta_campo">Tu nombre de usuario:</label>
-                <input class="campo_texto" type="text" name="nombre_rec" required>
-
-                <label class="etiqueta_campo">Nueva contraseña:</label>
-                <input class="campo_texto" type="password" name="nueva_password" required>
-
-                <button type="submit" class="boton_guardar">Restablecer</button>
-            </form>
-        </div>
-    </div>
+    </main>
 </body>
 </html>

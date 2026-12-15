@@ -9,3 +9,7 @@
 | Entrega | Equipo | Pendiente probar los contenedores con MySQL 8.4, desplegar en otro equipo y publicar las imágenes. |
 
 Consulta las [pruebas](../pruebas.md) y la [guía de entrega](entrega.md).
+
+## Interfaz actualizada
+
+Integrados los cinco archivos de `Kanban_interfaz_actualizada.zip`: inicio, perfil, proyectos, tablero y estilos compartidos. Incluye navegacion uniforme, tarjetas, contadores de tareas, formularios accesibles y reglas para pantallas pequenas. Se conserva la logica PHP existente.

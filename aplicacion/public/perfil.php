@@ -98,19 +98,21 @@ if (!$datos_usuario) {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tablero Kanban - Editar Perfil</title>
     <!--  hoja de estilos -->
     <link rel="stylesheet" href="/assets/css/estilos.css">
 </head>
-<body>
+<body class="pagina-perfil">
 
     <!-- barra superior -->
     <header class="Recuadro_negro_superior">
         <div class="Izquierda">
-            <a href="proyectos.php" class="enlace_superior">← Volver a Proyectos</a>
+            <span class="marca"><span class="marca-icono" aria-hidden="true"><i></i><i></i><i></i></span>Tablero Kanban</span>
+            <a href="proyectos.php" class="enlace_superior">← Volver a proyectos</a>
         </div>
         <div class="Derecha">
-            <span><?= escaparHtml($datos_usuario['Nombre']) ?></span>
+            <span class="usuario-actual"><?= escaparHtml($datos_usuario['Nombre']) ?></span>
             <form action="/cerrar_sesion.php" method="post">
                 <?= campoFormulario() ?>
                 <button type="submit">Cerrar sesión</button>
@@ -119,47 +121,57 @@ if (!$datos_usuario) {
     </header>
 
     <!-- contenedor principal -->
-    <div class="contenedor_formularios">
-        <div class="tarjeta_formulario tarjeta_ancha">
-            <h2 class="titulo_formulario">Editar Perfil</h2>
-
-            <!-- mensajes de aviso -->
-            <?php if ($mensaje_ok !== ""): ?>
-                <div class="mensaje_aviso mensaje_exito"><?= $mensaje_ok ?></div>
-            <?php endif; ?>
-
-            <?php if ($mensaje_error !== ""): ?>
-                <div class="mensaje_aviso mensaje_error"><?= $mensaje_error ?></div>
-            <?php endif; ?>
-            <!-- cambiar nombre -->
-            <form method="POST">
-                <?= campoFormulario() ?>
-                <input type="hidden" name="accion" value="cambiar_nombre">
-
-                <label class="etiqueta_campo">Nombre de usuario:</label>
-                <input class="campo_texto" type="text" name="nombre" value="<?= escaparHtml($datos_usuario['Nombre']) ?>" required>
-
-                <button type="submit" class="boton_guardar">Guardar Nombre</button>
-            </form>
-            <hr class="linea_divisoria">
-            <!-- cambiar contraseña  -->
-            <form method="POST">
-                <?= campoFormulario() ?>
-                <input type="hidden" name="accion" value="cambiar_password">
-                <label class="etiqueta_campo">Contraseña actual:</label>
-                <input class="campo_texto" type="password" name="password_actual" required>
-                <label class="etiqueta_campo">Nueva contraseña:</label>
-                <input class="campo_texto" type="password" name="password_nueva" required>
-                <button type="submit" class="boton_guardar">Actualizar Contraseña</button>
-            </form>
-            <hr class="linea_divisoria">
-            <!-- borrar cuenta  -->
-            <form method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar tu cuenta y todos tus proyectos?');">
-                <?= campoFormulario() ?>
-                <input type="hidden" name="accion" value="borrar_cuenta">
-                <button type="submit" class="boton_borrar">Borrar Cuenta Definitivamente</button>
-            </form>
+    <main class="pagina pagina-ajustes">
+        <div class="encabezado-pagina">
+            <p class="sobretitulo">Mi cuenta</p>
+            <h1>Editar perfil</h1>
+            <p>Administra tus datos personales y la configuración de tu cuenta.</p>
         </div>
-    </div>
+        <div class="contenedor_formularios">
+            <div class="tarjeta_formulario tarjeta_ancha">
+                <h2 class="titulo_formulario">Información de la cuenta</h2>
+
+                <!-- mensajes de aviso -->
+                <?php if ($mensaje_ok !== ""): ?>
+                    <div class="mensaje_aviso mensaje_exito"><?= $mensaje_ok ?></div>
+                <?php endif; ?>
+
+                <?php if ($mensaje_error !== ""): ?>
+                    <div class="mensaje_aviso mensaje_error"><?= $mensaje_error ?></div>
+                <?php endif; ?>
+                <!-- cambiar nombre -->
+                <form method="POST">
+                    <?= campoFormulario() ?>
+                    <input type="hidden" name="accion" value="cambiar_nombre">
+
+                    <label class="etiqueta_campo" for="perfil-nombre">Nombre de usuario:</label>
+                    <input id="perfil-nombre" autocomplete="username" class="campo_texto" type="text" name="nombre" value="<?= escaparHtml($datos_usuario['Nombre']) ?>" required>
+
+                    <button type="submit" class="boton_guardar">Guardar Nombre</button>
+                </form>
+                <hr class="linea_divisoria">
+                <!-- cambiar contraseña  -->
+                <h2 class="titulo-seccion">Seguridad</h2>
+                <form method="POST">
+                    <?= campoFormulario() ?>
+                    <input type="hidden" name="accion" value="cambiar_password">
+                    <label class="etiqueta_campo" for="perfil-actual">Contraseña actual:</label>
+                    <input id="perfil-actual" autocomplete="current-password" class="campo_texto" type="password" name="password_actual" required>
+                    <label class="etiqueta_campo" for="perfil-nueva">Nueva contraseña:</label>
+                    <input id="perfil-nueva" autocomplete="new-password" class="campo_texto" type="password" name="password_nueva" required>
+                    <button type="submit" class="boton_guardar">Actualizar Contraseña</button>
+                </form>
+                <hr class="linea_divisoria">
+                <!-- borrar cuenta  -->
+                <h2 class="titulo-seccion titulo-peligro">Eliminar cuenta</h2>
+                <p class="texto-secundario">Esta acción elimina tu cuenta y todos tus proyectos de forma permanente.</p>
+                <form method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar tu cuenta y todos tus proyectos?');">
+                    <?= campoFormulario() ?>
+                    <input type="hidden" name="accion" value="borrar_cuenta">
+                    <button type="submit" class="boton_borrar">Borrar Cuenta Definitivamente</button>
+                </form>
+            </div>
+        </div>
+    </main>
 </body>
 </html>

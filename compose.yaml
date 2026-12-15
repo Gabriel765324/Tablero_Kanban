@@ -1,6 +1,7 @@
 services:
   web:
-    build: ./aplicacion
+    #CONFIGURACION DEL SERVIDOR WEB
+    build: ./aplicacion  #Referenciamos a donde se encuentra el Dockerfile de la aplicación
     image: ${WEB_IMAGE}
     ports:
       - "8080:80"
@@ -12,9 +13,12 @@ services:
       DB_PASS: ${MYSQL_PASSWORD}
     depends_on:
       db:
+
         condition: service_healthy
 
   db:
+  #CONFIGURACION DE LA BASE DE DATOS UTILIZAMOS 
+  #LA IMAGEN DISPONIBLE DE DOCKER HUB PARA MYSQL 
     build: ./base_datos
     image: ${DB_IMAGE}
     environment:

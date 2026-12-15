@@ -18,3 +18,10 @@ La prueba local con PHP 8.2.36 y MySQL 9.7.4 verificó el registro, el inicio de
 | Actualizar perfil y borrar cuenta | Se aplican los cambios y el borrado sigue el acuerdo del equipo. |
 | Reiniciar Compose | Los datos persisten en el volumen. |
 | Cargar las imágenes exportadas en otro equipo | La aplicación arranca con Docker y permite demostrar el CRUD. |
+
+## Verificacion de la interfaz del ZIP
+
+- Sintaxis de los nueve archivos PHP validada con PHP 8.2.12, sin errores.
+- Comprobado que el bloque PHP inicial de las cuatro paginas coincide con el original antes de integrar el ZIP.
+- Prueba HTTP local: inicio y CSS devuelven 200; inicio conserva los tres formularios y CSRF; perfil, proyectos y tablero redirigen al inicio sin sesion. Sin avisos ni errores fatales en estas solicitudes.
+- Confirmada la inclusion de reglas CSS para movil y movimiento reducido. Pendiente verificar visualmente las paginas y repetir el CRUD autenticado con MySQL y Docker; estas comprobaciones no se ejecutaron durante esta integracion.

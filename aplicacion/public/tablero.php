@@ -105,15 +105,20 @@ try {
     <title><?= escaparHtml($proyecto['titulo']) ?> · Tablero Kanban</title>
     <link rel="stylesheet" href="/assets/css/estilos.css">
 </head>
-<body>
+<body class="pagina-tablero">
 <header class="Recuadro_negro_superior">
-    <img class="Logo" src="/assets/iconos/Logo.jfif" alt="">
-    <a href="/proyectos.php">Volver a proyectos</a>
+    <span class="marca"><span class="marca-icono" aria-hidden="true"><i></i><i></i><i></i></span>Tablero Kanban</span>
+    <a class="enlace_superior" href="/proyectos.php">← Volver a proyectos</a>
 </header>
-<main class="tablero-contenido">
-    <h1><?= escaparHtml($proyecto['titulo']) ?></h1>
+<main class="pagina tablero-contenido">
+    <div class="encabezado-pagina">
+        <p class="sobretitulo">Tablero del proyecto</p>
+        <h1><?= escaparHtml($proyecto['titulo']) ?></h1>
+        <p>Organiza tus tareas por estado y actualiza su progreso.</p>
+    </div>
     <?php if ($error !== ''): ?><p role="alert"><?= escaparHtml($error) ?></p><?php endif; ?>
-        <form method="post">
+    <form class="panel formulario-proyecto formulario-ajustes" method="post">
+        <h2 class="titulo-seccion">Datos del proyecto</h2>
         <?= campoFormulario() ?>
         <input type="hidden" name="accion" value="proyecto">
         <label>Título <input name="nombre" required maxlength="255" value="<?= escaparHtml($proyecto['titulo']) ?>"></label>
@@ -126,10 +131,14 @@ try {
         </label>
         <button type="submit">Guardar proyecto</button>
     </form>
+    <h2 class="titulo-listado">Tareas del proyecto</h2>
     <div class="tablero-columnas">
         <?php foreach (COLUMNAS as $estado => $etiqueta): ?>
-            <section class="tablero-columna">
-                <h2><?= $etiqueta ?></h2>
+            <section class="tablero-columna" data-estado="<?= $estado ?>">
+                <div class="columna-encabezado">
+                    <h3><span class="indicador-estado" aria-hidden="true"></span><?= $etiqueta ?></h3>
+                    <span class="contador-tareas" aria-label="Cantidad de tareas"><?= count(array_filter($tareas, static fn($tarea) => $tarea['estado'] === $estado)) ?></span>
+                </div>
                 <?php foreach ($tareas as $tarea): ?>
                     <?php if ($tarea['estado'] !== $estado) continue; ?>
                     <article class="tablero-tarea">
@@ -145,16 +154,19 @@ try {
                                     <?php endforeach; ?>
                                 </select>
                             </label>
-                            <button name="accion" value="editar">Guardar tarea</button>
-                            <button name="accion" value="borrar" formnovalidate>Borrar tarea</button>
+                            <div class="acciones-tarea">
+                                <button name="accion" value="editar">Guardar tarea</button>
+                                <button class="boton_borrar" name="accion" value="borrar" formnovalidate>Borrar tarea</button>
+                            </div>
                         </form>
                     </article>
                 <?php endforeach; ?>
-                <form method="post" class="tablero-tarea">
+                <form method="post" class="tablero-tarea tarea-nueva">
+                    <h4>+ Nueva tarea</h4>
                     <?= campoFormulario() ?>
                     <input type="hidden" name="estado" value="<?= $estado ?>">
-                    <label>Título <input name="nombre" required maxlength="255"></label>
-                    <label>Notas <textarea name="notas" maxlength="2000"></textarea></label>
+                    <label>Título <input name="nombre" required maxlength="255" placeholder="Nombre de la tarea"></label>
+                    <label>Notas <textarea name="notas" maxlength="2000" placeholder="Detalles opcionales"></textarea></label>
                     <button name="accion" value="agregar">Añadir tarea</button>
                 </form>
             </section>

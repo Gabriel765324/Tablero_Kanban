@@ -112,35 +112,42 @@ function escapar(string $valor): string
     <link rel="stylesheet" href="/assets/css/estilos.css">
     <title>Mis proyectos · Tablero Kanban</title>
 </head>
-<body>
-<header>
-    <h1>Mis proyectos</h1>
+<body class="pagina-proyectos">
+<header class="Recuadro_negro_superior">
+    <span class="marca"><span class="marca-icono" aria-hidden="true"><i></i><i></i><i></i></span>Tablero Kanban</span>
     <nav>
-        <a href="/perfil.php">Mi perfil</a>
+        <a class="enlace_superior" href="/perfil.php">Mi perfil</a>
         <form action="/cerrar_sesion.php" method="post">
             <input type="hidden" name="csrf" value="<?= escapar($token) ?>">
             <button type="submit">Cerrar sesión</button>
         </form>
     </nav>
 </header>
-<main>
+<main class="pagina proyectos-contenido">
+    <div class="encabezado-pagina">
+        <p class="sobretitulo">Espacio de trabajo</p>
+        <h1>Mis proyectos</h1>
+        <p>Crea, administra y abre tus tableros Kanban.</p>
+    </div>
     <?php if ($error !== ''): ?>
         <p role="alert"><?= escapar($error) ?></p>
     <?php endif; ?>
 
-    <form action="/proyectos.php" method="post">
+    <form class="formulario-proyecto panel" action="/proyectos.php" method="post">
+        <h2 class="titulo-seccion">Nuevo proyecto</h2>
         <input type="hidden" name="csrf" value="<?= escapar($token) ?>">
         <input type="hidden" name="accion" value="crear">
-        <label>Título del proyecto <input name="titulo" required maxlength="150"></label>
+        <label>Título del proyecto <input name="titulo" required maxlength="150" placeholder="Ej. Proyecto final"></label>
         <button type="submit">Crear proyecto</button>
     </form>
 
+    <h2 class="titulo-listado">Tus tableros</h2>
     <?php if ($proyectos !== []): ?>
-        <ul>
+        <ul class="lista-proyectos">
             <?php foreach ($proyectos as $proyecto): ?>
-                <li>
-                    <a href="/tablero.php?id=<?= (int) $proyecto['id'] ?>"><?= escapar($proyecto['titulo']) ?></a>
-                    <details>
+                <li class="tarjeta-proyecto">
+                    <a class="proyecto-titulo" href="/tablero.php?id=<?= (int) $proyecto['id'] ?>"><?= escapar($proyecto['titulo']) ?><span aria-hidden="true">↗</span></a>
+                    <details class="proyecto-accion">
                         <summary>Copiar proyecto</summary>
                         <form action="/proyectos.php" method="post">
                             <input type="hidden" name="csrf" value="<?= escapar($token) ?>">
@@ -150,20 +157,20 @@ function escapar(string $valor): string
                             <button type="submit">Crear copia</button>
                         </form>
                     </details>
-                    <details>
+                    <details class="proyecto-accion accion-peligro">
                         <summary>Borrar proyecto</summary>
                         <form action="/proyectos.php" method="post">
                             <input type="hidden" name="csrf" value="<?= escapar($token) ?>">
                             <input type="hidden" name="accion" value="borrar">
                             <input type="hidden" name="proyecto_id" value="<?= (int) $proyecto['id'] ?>">
-                            <button type="submit">Confirmar borrado</button>
+                            <button class="boton_borrar" type="submit">Confirmar borrado</button>
                         </form>
                     </details>
                 </li>
             <?php endforeach; ?>
         </ul>
     <?php elseif ($error === ''): ?>
-        <p>Todavía no tienes proyectos.</p>
+        <p class="estado-vacio">Todavía no tienes proyectos. Crea uno para comenzar.</p>
     <?php endif; ?>
 </main>
 </body>

@@ -1,6 +1,6 @@
 <?php
     session_start();
-    if(!isset($_SESSION["ID"])){
+    if(!isset($_SESSION["usuario_id"])){
         ?>
         <script>
             alert("No se inició sesión.");

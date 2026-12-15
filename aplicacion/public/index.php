@@ -99,11 +99,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </header>
     <!-- contenedor 3 tarjetas -->
     <main class="pagina pagina-acceso">
-        <div class="encabezado-pagina encabezado-centrado">
-            <p class="sobretitulo">Tu espacio de trabajo</p>
-            <h1>Organiza tus proyectos</h1>
-            <p>Planifica, gestiona y sigue el progreso de tus tareas en un solo lugar.</p>
-        </div>
+        <section class="bienvenida-tat panel" aria-labelledby="titulo-tat">
+            <div class="bienvenida-tat-texto">
+                <p class="sobretitulo">Tu espacio de trabajo</p>
+                <h1 id="titulo-tat">TAT <span>FLOW</span></h1>
+                <p>Organiza tus proyectos y deja fluir tus ideas. Planifica, gestiona y sigue el progreso de tus tareas en un solo lugar.</p>
+                <a class="boton_guardar bienvenida-tat-boton" href="#login-nombre">Iniciar sesión <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="bienvenida-tat-marca" aria-hidden="true">
+                <div class="tat-simbolo">
+                    <div class="tat-columna"><span></span><span></span><span></span></div>
+                    <div class="tat-columna"><span></span><span></span></div>
+                    <div class="tat-columna"><span></span></div>
+                </div>
+                <span class="tat-logotipo">TAT <span>FLOW</span></span>
+            </div>
+        </section>
         <div class="contenedor_formularios acceso-formularios">
             <!-- mensajes de aviso -->
             <?php if ($mensaje_ok !== ""): ?>

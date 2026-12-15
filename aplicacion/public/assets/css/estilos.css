@@ -201,6 +201,47 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 /* 4. Inicio y perfil -------------------------------------- */
 .pagina-acceso { padding-top: clamp(2.5rem, 7vw, 5.5rem); }
+.bienvenida-tat {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    max-width: 1040px;
+    margin: 0 auto 2rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: linear-gradient(120deg, var(--panel) 55%, var(--encabezado));
+    overflow: hidden;
+}
+.bienvenida-tat-texto { min-width: 0; }
+.bienvenida-tat h1 {
+    color: var(--texto);
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    font-weight: 800;
+    letter-spacing: -.05em;
+    margin-bottom: 1rem;
+}
+.bienvenida-tat h1 span { color: var(--primario); }
+.bienvenida-tat-texto > p:not(.sobretitulo) { max-width: 32rem; color: var(--texto-secundario); }
+.bienvenida-tat-boton { margin-top: 1.5rem; gap: .75rem; }
+.bienvenida-tat-marca { display: grid; justify-items: center; gap: 1rem; }
+.tat-simbolo {
+    display: flex;
+    gap: .65rem;
+    width: min(100%, 210px);
+    aspect-ratio: 1;
+    padding: 1.5rem;
+    border: 1px solid var(--primario);
+    border-radius: 28%;
+    background: var(--encabezado);
+    box-shadow: var(--sombra);
+    transform: rotate(-6deg);
+}
+.tat-columna { flex: 1; display: flex; flex-direction: column; gap: .6rem; padding-top: .5rem; border-top: 4px solid var(--primario); }
+.tat-columna span { height: 24%; border-radius: 5px; background: var(--primario); }
+.tat-columna:nth-child(2) span { opacity: .8; }
+.tat-columna:nth-child(3) span { opacity: .6; }
+.tat-logotipo { font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 800; letter-spacing: .06em; }
+.tat-logotipo > span { color: var(--primario); }
 .acceso-formularios {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -319,6 +360,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .formulario-ajustes > button { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 600px) {
+    .bienvenida-tat { grid-template-columns: 1fr; text-align: center; }
+    .bienvenida-tat-texto > p:not(.sobretitulo) { margin-inline: auto; }
+    .tat-simbolo { width: 140px; padding: 1rem; gap: .45rem; }
     .pagina { width: calc(100% - 2rem); padding-block: 1.75rem 2.5rem; }
     .Recuadro_negro_superior { position: static; padding: .85rem 1rem; }
     .encabezado-pagina { margin-bottom: 1.5rem; }

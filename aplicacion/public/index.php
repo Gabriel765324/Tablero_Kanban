@@ -80,6 +80,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$usuariosGuardados = [];
+$errorUsuarios = '';
+try {
+    $pdo = $pdo ?? conectarBaseDeDatos();
+    $usuariosGuardados = $pdo->query('SELECT ID, Nombre FROM usuarios ORDER BY ID')->fetchAll(PDO::FETCH_ASSOC);
+} catch (Throwable $excepcion) {
+    error_log($excepcion->getMessage());
+    $errorUsuarios = 'No se pudo cargar la lista de usuarios. Intenta nuevamente más tarde.';
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -175,6 +184,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </form>
             </section>
         </div>
+        <section class="panel usuarios-guardados" aria-labelledby="titulo-usuarios">
+            <h2 id="titulo-usuarios" class="titulo_formulario">Usuarios guardados</h2>
+            <p class="texto-secundario">Las contraseñas están protegidas y no se pueden mostrar. Si olvidaste la tuya, utiliza el formulario de recuperación.</p>
+            <?php if ($errorUsuarios !== ''): ?>
+                <p role="alert"><?= escaparHtml($errorUsuarios) ?></p>
+            <?php else: ?>
+                <div class="usuarios-tabla-contenedor" role="region" aria-label="Usuarios guardados" tabindex="0">
+                    <table class="usuarios-tabla">
+                        <caption>Cuentas registradas actualmente</caption>
+                        <thead><tr><th scope="col">ID</th><th scope="col">Usuario</th><th scope="col">Contraseña</th></tr></thead>
+                        <tbody>
+                            <?php foreach ($usuariosGuardados as $cuenta): ?>
+                                <tr>
+                                    <td><?= (int) $cuenta['ID'] ?></td>
+                                    <td><?= escaparHtml($cuenta['Nombre']) ?></td>
+                                    <td>Protegida · No disponible</td>
+                                </tr>
+                            <?php endforeach; ?>
+                            <?php if ($usuariosGuardados === []): ?>
+                                <tr><td colspan="3">Todavía no hay usuarios registrados.</td></tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php endif; ?>
+        </section>
     </main>
 </body>
 </html>

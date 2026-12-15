@@ -25,3 +25,7 @@ La prueba local con PHP 8.2.36 y MySQL 9.7.4 verificó el registro, el inicio de
 - Comprobado que el bloque PHP inicial de las cuatro paginas coincide con el original antes de integrar el ZIP.
 - Prueba HTTP local: inicio y CSS devuelven 200; inicio conserva los tres formularios y CSRF; perfil, proyectos y tablero redirigen al inicio sin sesion. Sin avisos ni errores fatales en estas solicitudes.
 - Confirmada la inclusion de reglas CSS para movil y movimiento reducido. Pendiente verificar visualmente las paginas y repetir el CRUD autenticado con MySQL y Docker; estas comprobaciones no se ejecutaron durante esta integracion.
+
+## Tabla de usuarios del inicio
+
+Validada la sintaxis PHP y la carga del inicio sin configuracion de base de datos: muestra un aviso controlado para la tabla. Pendiente verificar con MySQL: lista ID y nombre por ID ascendente, refleja altas y cambios al recargar, escapa nombres con caracteres HTML y muestra el estado vacio sin cuentas. Las contrasenas y sus hashes no forman parte de la consulta de la tabla.

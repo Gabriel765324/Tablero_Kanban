@@ -1,6 +1,6 @@
 <?php
 // conexión base de datos
-require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../config/database.php';
 
 // si ya inicio sesión, va a proyectos
 if (isset($_SESSION['usuario_id'])) {

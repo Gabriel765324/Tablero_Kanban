@@ -32,8 +32,6 @@ CREATE TABLE `proyectos` (
   `Usuario_ID` int(22) NOT NULL,
   `Título` varchar(255) NOT NULL,
   `Estado` varchar(255) NOT NULL,
-  `Fecha_inicio` date NOT NULL,
-  `Fecha_fin` date NOT NULL,
   `Tareas` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`Tareas`))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 

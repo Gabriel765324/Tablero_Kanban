@@ -115,7 +115,7 @@ function escapar(string $valor): string
 <header>
     <h1>Mis proyectos</h1>
     <nav>
-        <a href="/perfil.php">Mi perfil</a>
+        <a href="/Perfil.php">Mi perfil</a>
         <form action="/salir.php" method="post">
             <input type="hidden" name="csrf" value="<?= escapar($token) ?>">
             <button type="submit">Cerrar sesión</button>

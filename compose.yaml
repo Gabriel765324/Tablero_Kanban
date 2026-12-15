@@ -12,7 +12,6 @@ services:
       DB_PASS: ${MYSQL_PASSWORD}
     depends_on:
       db:
-    build: ./base_datos
         condition: service_healthy
 
   db:

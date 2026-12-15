@@ -1,5 +1,6 @@
 services:
   web:
+    build: ./aplicacion
     image: ${WEB_IMAGE}
     ports:
       - "8080:80"
@@ -11,9 +12,11 @@ services:
       DB_PASS: ${MYSQL_PASSWORD}
     depends_on:
       db:
+    build: ./base_datos
         condition: service_healthy
 
   db:
+    build: ./base_datos
     image: ${DB_IMAGE}
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
@@ -25,7 +28,7 @@ services:
     healthcheck:
       test:
         - CMD-SHELL
-        - mysqladmin ping -h localhost --silent
+        - mysqladmin ping --protocol=TCP -h 127.0.0.1 --silent
       interval: 5s
       timeout: 5s
       retries: 20

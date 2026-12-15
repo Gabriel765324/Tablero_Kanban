@@ -1,26 +1,28 @@
 # Tablero Kanban
 
-Aplicación académica para gestionar proyectos y mover tareas entre **Por hacer**, **En progreso** y **Hecho**. Usa HTML, PHP 8.2 con Apache y MySQL 8.4 en dos contenedores Docker.
+Tablero de proyectos y tareas con Apache, PHP 8.2 y MySQL 8.4. Docker Compose construye y conecta dos imágenes.
 
-## Estructura del repositorio
+- `aplicacion/public/` contiene las pantallas y recursos visuales.
+- `aplicacion/backend/` contiene la conexión PDO y el código interno.
+- `base_datos/` contiene la imagen MySQL y el esquema.
+- `documentacion/` reúne las guías, pruebas y evidencias.
 
-| Ubicación | Uso previsto |
-| --- | --- |
-| `public/` | Inicio, perfil, editor y vista de proyectos. Consulta el estado de integración de cada pantalla. |
-| `public/assets/` | Hojas de estilo, logo y carpetas para JavaScript, fuentes e imágenes. |
-| `config/` y `src/` | Configuración de la conexión y código PHP para proyectos y tareas. |
-| `database/init/` | Esquema de MySQL en `tablero_kanban.sql`. |
-| `datos/` | Espacio reservado para ejemplos JSON. Las tareas se guardan en `proyectos.Tareas`. |
+## Arranque
 
-El arranque con Docker queda pendiente de configurar. El [estado](docs/estado.md) registra qué avances están en la rama remota conocida y qué falta integrar.
+Si aún no tienes un `.env`, copia `.env.example` a `.env` y configura las credenciales locales. Luego ejecuta:
 
-## Desarrollo y entrega
+```powershell
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
+```
 
-- [Estado y responsables](docs/estado.md)
-- [Decisiones y pendientes](docs/decisiones.md)
-- [Arquitectura, rutas y diagrama E-R](docs/arquitectura.md)
-- [Estilos, paleta y tipografía](docs/paleta.md)
-- [Pruebas manuales](tests/README.md)
-- [Entrega, defensa y distribución Docker](docs/entrega.md)
-- [Instrucciones para colaborar](AGENTS.md)
+Abre [localhost:8080](http://localhost:8080), registra una cuenta y crea un proyecto. `docker compose down` conserva el volumen de MySQL. Si ya tienes una base con un esquema anterior, usa una migración o un volumen de prueba separado.
+
+- [Estado](documentacion/guias/estado.md)
+- [Arquitectura y diagrama E-R](documentacion/guias/arquitectura.md)
+- [Decisiones](documentacion/guias/decisiones.md)
+- [Paleta](documentacion/guias/paleta.md)
+- [Pruebas](documentacion/pruebas.md)
+- [Entrega y defensa](documentacion/guias/entrega.md)
 - [Consigna del docente](docker_proyecto.pdf)

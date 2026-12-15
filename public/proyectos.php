@@ -25,13 +25,6 @@ $token = $_SESSION['proyectos_csrf'];
 $error = '';
 $proyectos = [];
 
-function fechaProyectoValida(mixed $fecha): bool
-{
-    return is_string($fecha)
-        && preg_match('/^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}$/D', $fecha) === 1
-        && checkdate((int) substr($fecha, 5, 2), (int) substr($fecha, 8, 2), (int) substr($fecha, 0, 4));
-}
-
 try {
     if ($metodo === 'POST') {
         $tokenRecibido = $_POST['csrf'] ?? null;
@@ -51,17 +44,6 @@ try {
             $titulo = is_string($entrada) ? trim($entrada) : '';
             if (preg_match('/\A[^\p{Cc}]{1,150}\z/u', $titulo) !== 1) {
                 throw new InvalidArgumentException('Escribe un título de 1 a 150 caracteres.');
-            }
-        }
-
-        if ($accion === 'crear') {
-            $fechaInicio = $_POST['fecha_inicio'] ?? null;
-            $fechaFin = $_POST['fecha_fin'] ?? null;
-            if (!fechaProyectoValida($fechaInicio) || !fechaProyectoValida($fechaFin)) {
-                throw new InvalidArgumentException('Indica una fecha de inicio y una fecha de fin válidas.');
-            }
-            if ($fechaFin < $fechaInicio) {
-                throw new InvalidArgumentException('La fecha de fin debe ser igual o posterior a la de inicio.');
             }
         }
 
@@ -91,7 +73,7 @@ try {
     if ($metodo === 'POST' && $error === '') {
         switch ($accion) {
             case 'crear':
-                crearProyecto($pdo, $usuarioId, $titulo, $fechaInicio, $fechaFin);
+                crearProyecto($pdo, $usuarioId, $titulo);
                 break;
             case 'copiar':
                 $encontrado = copiarProyecto($pdo, $usuarioId, $proyectoId, $titulo);
@@ -149,8 +131,6 @@ function escapar(string $valor): string
         <input type="hidden" name="csrf" value="<?= escapar($token) ?>">
         <input type="hidden" name="accion" value="crear">
         <label>Título del proyecto <input name="titulo" required maxlength="150"></label>
-        <label>Fecha de inicio <input type="date" name="fecha_inicio" required min="1000-01-01" max="9999-12-31"></label>
-        <label>Fecha de fin <input type="date" name="fecha_fin" required min="1000-01-01" max="9999-12-31"></label>
         <button type="submit">Crear proyecto</button>
     </form>
 

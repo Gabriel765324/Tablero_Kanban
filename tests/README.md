@@ -10,8 +10,8 @@ Registra fecha, equipo, resultados y hallazgos. Todas las pruebas están pendien
 | Iniciar sesión y navegar de Mis proyectos a Mi perfil | Ambas páginas reconocen la misma cuenta mediante `usuario_id`. |
 | Crear, listar, editar, copiar y borrar un proyecto | Los cambios persisten. La copia queda como otro proyecto y conserva sus datos iniciales al modificar el original. |
 | Enviar el formulario con título vacío o token inválido | Se devuelve un error y no cambia la base de datos. |
-| Crear con fechas iguales, con una fecha inexistente, sin una fecha o con el fin anterior al inicio | Se aceptan las fechas iguales y se rechazan los demás casos sin crear un proyecto. |
-| Copiar un proyecto con ambas fechas registradas | La copia conserva las dos fechas y usa el título indicado. |
+| Crear un proyecto ingresando solo el título | Se guarda con ese título, el estado inicial y las tareas vacías. |
+| Copiar un proyecto indicando otro título | La copia usa el título indicado y conserva el estado y las tareas del original. |
 | Recargar después de crear o copiar y volver a la vista tras cerrar sesión | La recarga no duplica el proyecto y la vista privada redirige al inicio. |
 | Añadir, renombrar, mover y borrar tareas | La recarga conserva los datos y cada tarea aparece en su columna. |
 | Intentar abrir o modificar un proyecto de otra cuenta | La acción se rechaza y los datos permanecen intactos. |

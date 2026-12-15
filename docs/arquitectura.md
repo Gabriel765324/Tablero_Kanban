@@ -22,7 +22,7 @@ Las páginas pueden mostrar formularios mediante GET y procesar cambios mediante
 - La conexión compartida está en `config/database.php` y expone `conectarBaseDeDatos(): PDO`. Desde una página en `public/`, incluye el archivo con `require_once __DIR__ . '/../config/database.php';` y llama a `$pdo = conectarBaseDeDatos();`. Las consultas de proyectos viven en `src/proyectos.php`.
 - `public/index.php` y `public/Perfil.php` todavía apuntan a `../../config/database.php`. En ambos queda pendiente corregir la ruta y llamar a la función para obtener `$pdo` antes de consultar MySQL.
 - PHP necesita `pdo_mysql` y las variables de [la plantilla de entorno](../.env.example). Compose deberá pasarlas al servicio web. Para un MySQL local, usa `DB_HOST=127.0.0.1` y el puerto de ese servidor.
-- La vista usa `Título`, `Fecha_inicio` y `Fecha_fin` del [SQL de Gabriel](../database/init/tablero_kanban.sql). El alta usa un ID generado por MySQL, y el borrado y la copia se limitan al dueño en la propia consulta.
+- La vista usa `Título` del [SQL de Gabriel](../database/init/tablero_kanban.sql). El alta usa un ID generado por MySQL, y el borrado y la copia se limitan al dueño en la propia consulta.
 - Cada enlace de proyecto abre `/proyecto.php?id=…`. El editor debe comprobar también la propiedad antes de mostrar o modificar datos.
 
 ## Editor y cierre de sesión en el código existente
@@ -48,8 +48,6 @@ erDiagram
         INT usuario_id FK
         VARCHAR título
         VARCHAR estado
-        DATE fecha_inicio
-        DATE fecha_fin
         JSON tareas
     }
 ```

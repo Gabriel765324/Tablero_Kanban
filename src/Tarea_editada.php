@@ -69,7 +69,7 @@
     $Nuevo_JSON = json_encode($Tareas, JSON_UNESCAPED_UNICODE);
     $_SESSION["JSON"] = $Nuevo_JSON;
     $Consulta = $Conexi_n -> prepare("UPDATE `Proyectos` SET `Tareas` = ? WHERE `ID` = ? AND `Usuario_ID` = ?");
-    $Consulta -> bind_param("sii", $Nuevo_JSON, $_SESSION["ID_PROYECTO"], $_SESSION["ID"]);
+    $Consulta -> bind_param("sii", $Nuevo_JSON, $_SESSION["ID_PROYECTO"], $_SESSION["usuario_id"]);
     $Consulta -> execute();
     $Consulta -> close();
     ?>
